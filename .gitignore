@@ -61,4 +61,5 @@ mysql2_*.sql
 # cloudflare
 .open-next/
 .wrangler/
+**/.wrangler/
 .dev.vars*
