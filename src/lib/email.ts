@@ -195,23 +195,41 @@ function getTransporter() {
   });
 }
 
+/**
+ * Resend over HTTPS. Raw SMTP sockets are unreliable on Cloudflare Workers, so when SMTP_HOST points
+ * at Resend the same credentials (SMTP_PASSWORD = API key) are used through its HTTP API instead.
+ */
+async function sendViaResendApi(mail: {
+  from: string;
+  to: string | string[];
+  subject: string;
+  html: string;
+  text?: string;
+}) {
+  const response = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${process.env.SMTP_PASSWORD}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(mail),
+    signal: AbortSignal.timeout(15_000),
+  });
+  if (!response.ok) throw new Error(`Resend API ${response.status}: ${(await response.text()).slice(0, 300)}`);
+}
+
 async function sendMail(
   to: string,
   subject: string,
   html: string,
   text: string
 ) {
-  const transporter = getTransporter();
   const from = process.env.EMAIL_FROM || "noreply@starlinkee.com";
   
   try {
-    await transporter.sendMail({
-      from,
-      to,
-      subject,
-      html,
-      text,
-    });
+    const mail = { from, to, subject, html, text };
+    if (process.env.SMTP_HOST === "smtp.resend.com") await sendViaResendApi(mail);
+    else await getTransporter().sendMail(mail);
   } catch (error: any) {
     throw new Error(`SMTP Nodemailer error: ${error.message}`);
   }
