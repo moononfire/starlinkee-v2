@@ -57,3 +57,8 @@ next-env.d.ts
 *.sql.dump
 mysql2_*.sql
 .next-e2e/
+
+# cloudflare
+.open-next/
+.wrangler/
+.dev.vars*

@@ -20,7 +20,7 @@
     "@supabase/ssr": "^0.10.3",
     "@supabase/supabase-js": "^2.107.0",
     "iron-session": "^8.0.4",
-    "next": "16.4.2",
+    "next": "^16.5.3",
     "nodemailer": "^10.2.1",
     "react": "19.2.4",
     "react-dom": "19.2.4",
@@ -30,6 +30,7 @@
     "stripe": "^22.2.0"
   },
   "devDependencies": {
+    "@opennextjs/cloudflare": "^1.21.2",
     "@playwright/test": "^1.49.0",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
@@ -38,11 +39,12 @@
     "@types/react-dom": "^19",
     "@vitest/coverage-v8": "^4.1.8",
     "eslint": "^9",
-    "eslint-config-next": "16.4.2",
+    "eslint-config-next": "^16.5.3",
     "supabase": "^2.105.0",
     "tailwindcss": "^4",
     "typescript": "^5",
     "vite-tsconfig-paths": "^6.1.1",
-    "vitest": "^4.1.8"
+    "vitest": "^4.1.8",
+    "wrangler": "^4.177.0"
   }
 }

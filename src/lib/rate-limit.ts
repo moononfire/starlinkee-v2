@@ -36,8 +36,12 @@ export function resetRateLimits(): void {
   buckets.clear();
 }
 
-/** Client IP from platform-set headers (Vercel sets x-vercel-forwarded-for / x-real-ip itself). */
+/**
+ * Client IP from platform-set headers. Vercel sets x-vercel-forwarded-for / x-real-ip itself; on
+ * Cloudflare a client can forge those, so only cf-connecting-ip is trusted there.
+ */
 export function ipFromHeaders(headers: Pick<Headers, "get">): string {
+  if (process.env.BEHIND_CLOUDFLARE) return headers.get("cf-connecting-ip")?.trim() || "unknown";
   const forwarded = headers.get("x-vercel-forwarded-for") ?? headers.get("x-real-ip") ?? headers.get("x-forwarded-for");
   return forwarded?.split(",")[0]?.trim() || "unknown";
 }

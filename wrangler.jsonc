@@ -1,0 +1,16 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "main": "cloudflare-worker.mjs",
+  "name": "starlinkee-v2",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "starlinkee-v2" }],
+  // Secrets are set with `wrangler secret`; never let a deploy drop them.
+  "keep_vars": true,
+  "vars": { "BEHIND_CLOUDFLARE": "1" },
+  "placement": { "region": "aws:eu-west-1" },
+  "triggers": { "crons": ["0 3 * * *"] },
+  "routes": [{ "pattern": "starlinkee.studyquest.party", "custom_domain": true }],
+  "observability": { "enabled": true }
+}
